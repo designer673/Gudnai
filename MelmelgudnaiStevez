@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🩵</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    background:linear-gradient(180deg,#081229,#16213e,#2c5364);
+    overflow:hidden;
+}
+
+.stars{
+    position:fixed;
+    inset:0;
+    background:
+    radial-gradient(2px 2px at 20% 30%,white,transparent),
+    radial-gradient(2px 2px at 70% 20%,white,transparent),
+    radial-gradient(2px 2px at 40% 80%,white,transparent),
+    radial-gradient(2px 2px at 90% 60%,white,transparent),
+    radial-gradient(2px 2px at 15% 70%,white,transparent);
+    animation:twinkle 3s infinite alternate;
+}
+
+@keyframes twinkle{
+    from{opacity:.5;}
+    to{opacity:1;}
+}
+
+.container{
+    position:relative;
+    z-index:2;
+    text-align:center;
+}
+
+.heart{
+    font-size:90px;
+    cursor:pointer;
+    animation:beat 1.2s infinite;
+    user-select:none;
+}
+
+@keyframes beat{
+    0%,100%{transform:scale(1);}
+    50%{transform:scale(1.15);}
+}
+
+#message{
+    margin-top:30px;
+    color:white;
+    font-size:34px;
+    opacity:0;
+    transition:1s;
+}
+
+#sub{
+    margin-top:15px;
+    color:#d7efff;
+    font-size:18px;
+    opacity:0;
+    transition:1s;
+}
+
+.show{
+    opacity:1 !important;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="stars"></div>
+
+<div class="container">
+
+<div class="heart" onclick="showText()">🩵</div>
+
+<div id="message"></div>
+
+<div id="sub">
+Chúc bé có một giấc mơ thật đẹp 🌙✨
+</div>
+
+</div>
+
+<script>
+
+const text="Chúc bé ngủ ngon 🩵";
+
+let done=false;
+
+function showText(){
+
+if(done) return;
+done=true;
+
+const msg=document.getElementById("message");
+const sub=document.getElementById("sub");
+
+msg.classList.add("show");
+
+let i=0;
+
+const timer=setInterval(()=>{
+
+msg.innerHTML+=text.charAt(i);
+
+i++;
+
+if(i>=text.length){
+clearInterval(timer);
+setTimeout(()=>{
+sub.classList.add("show");
+},500);
+}
+
+},100);
+
+}
+
+</script>
+
+</body>
+</html>
